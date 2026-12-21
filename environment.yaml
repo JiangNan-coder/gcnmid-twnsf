@@ -1,0 +1,13 @@
+name: gcnmid
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.8
+  - pytorch=1.12
+  - numpy
+  - scipy
+  - scikit-learn
+  - pandas
+  - rdkit
+  - pyyaml

@@ -1,0 +1,64 @@
+gcnmid-twnsf/
+├── README.md
+├── environment.yml
+├── requirements.txt
+├── seeds.yaml
+├── configs/
+│   ├── sm2mir1_loocv.yaml
+│   ├── sm2mir1_5fold.yaml
+│   ├── sm2mir2_loocv.yaml
+│   ├── sm2mir3_loocv.yaml
+│   └── sm2mir4_external.yaml
+├── data/
+│   ├── raw/
+│   └── processed/
+│       ├── SM2miR1/
+│       ├── SM2miR2/
+│       ├── SM2miR3/
+│       └── SM2miR4/
+├── splits/
+│   ├── within_dataset/
+│   │   ├── SM2miR1/{loocv,5fold,leave_mirna_out,leave_sm_out}/
+│   │   ├── SM2miR2/{loocv,5fold,leave_mirna_out,leave_sm_out}/
+│   │   └── SM2miR3/{loocv,5fold,leave_mirna_out,leave_sm_out}/
+│   └── external_sm2mir4/
+│       ├── external_leave_mirna_out/
+│       ├── external_leave_sm_out/
+│       ├── external_lopo/
+│       └── external_5fold_test_resampling/
+├── src/
+│   ├── data/
+│   │   ├── load_sm2mir.py
+│   │   ├── preprocess_mirna.py
+│   │   ├── preprocess_smiles_rdkit.py
+│   │   └── build_candidate_pool.py
+│   ├── features/
+│   │   ├── mirna_ngram.py          # n-mer embeddings, n=3
+│   │   ├── cnn_encoder.py          # miRNA sequence CNN
+│   │   ├── molecular_graph.py      # SMILES → atom graph
+│   │   └── gnn_encoder.py          # molecular graph GNN
+│   ├── nmf/
+│   │   └── score_association_matrix.py
+│   ├── twnsf/
+│   │   ├── similarity_weight.py
+│   │   └── filter_negatives.py
+│   ├── models/
+│   │   ├── gcnmid.py               # GNN + CNN fusion
+│   │   └── fusion_classifier.py
+│   ├── train/
+│   │   ├── trainer.py
+│   │   └── threshold.py            # threshold fixed on training only
+│   └── evaluation/
+│       ├── metrics.py              # pooled TP/FP/FN; AUC/AUPR/F1/Recall/Precision
+│       └── aggregate.py
+├── scripts/
+│   ├── run_within_dataset_cv.sh
+│   ├── run_external_sm2mir4.sh
+│   └── evaluate_all.sh
+├── results/
+│   ├── predictions/
+│   └── metrics/
+└── tests/
+
+
+

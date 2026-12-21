@@ -1,0 +1,5 @@
+principal_seeds: [42, 43, 44, 45, 46]
+split_seed: 42
+model_init_seed: 1234
+nmf_seed: 42
+twnsf_seed: 42
